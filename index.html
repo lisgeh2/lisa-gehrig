@@ -317,17 +317,29 @@
       const title = document.querySelector(".hero h1");
       const ringSize = () => (window.innerWidth > 760 ? 0.78 : 0.65);
 
+      const hero = document.querySelector(".hero");
+      const ringRadius = () => 0.2 * ringSize() * window.innerHeight;          // approx. ring radius in px
+      const ringGap = () => Math.min(Math.max(0.1 * window.innerWidth, 60), 220); // space between name and ring
+
+      // on wide screens: centre the whole group (name + gap + ring) horizontally
+      function centreGroup() {
+        const w = window.innerWidth;
+        if (w <= 760) { hero.style.paddingLeft = ""; return; }
+        const group = title.getBoundingClientRect().width + ringGap() + 2 * ringRadius();
+        const minPad = Math.min(Math.max(0.08 * w, 16), 140);
+        hero.style.paddingLeft = Math.max(minPad, (w - group) / 2) + "px";
+      }
+
       // horizontal ring position as a fraction of the width (0 = centre)
       function ringX() {
-        const w = window.innerWidth, h = window.innerHeight;
+        const w = window.innerWidth;
         if (w <= 760) return 0;
-        const radius = 0.2 * ringSize() * h;               // approx. ring radius in px
-        const gap = Math.min(Math.max(0.1 * w, 60), 220);  // space between name and ring
-        let cx = title.getBoundingClientRect().right + gap + radius;
-        cx = Math.min(cx, w - radius - 0.06 * w);          // keep it on screen
+        let cx = title.getBoundingClientRect().right + ringGap() + ringRadius();
+        cx = Math.min(cx, w - ringRadius() - 0.06 * w);    // keep it on screen
         return (cx - w / 2) / w;
       }
 
+      centreGroup();
       const halo = VANTA.HALO({
         el: "#bg",
         mouseControls: true,
@@ -351,16 +363,16 @@
       }
 
       // the name gets a bit wider once the web font has loaded
-      if (document.fonts) document.fonts.ready.then(() => updateHalo({ xOffset: ringX() }));
+      if (document.fonts) document.fonts.ready.then(() => { centreGroup(); updateHalo({ xOffset: ringX() }); });
 
       let resizeTimer;
       window.addEventListener("resize", () => {
         clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(() => updateHalo({
+        resizeTimer = setTimeout(() => { centreGroup(); updateHalo({
           size: ringSize(),
           xOffset: ringX(),
           yOffset: window.innerWidth > 760 ? 0 : -0.1
-        }), 150);
+        }); }, 150);
       });
     }
 
