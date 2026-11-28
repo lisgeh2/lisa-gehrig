@@ -171,6 +171,31 @@
       padding: 6rem 16px 3rem;
     }
 
+    .choices .hire {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+    }
+
+    /* the list's link styles must not apply to these inline links */
+    .choices .hire a {
+      display: inline;
+      padding: 0;
+      color: var(--text);
+      text-decoration: underline;
+      text-decoration-color: var(--line);
+      text-underline-offset: 3px;
+      transition: text-decoration-color 0.2s;
+    }
+
+    .choices .hire a:hover,
+    .choices .hire a:focus-visible {
+      background: none;
+      padding: 0;
+      text-decoration-color: var(--text);
+    }
+
     .choices h2 {
       font-size: clamp(1.3rem, 4vw, 1.8rem);
       font-weight: 300;
@@ -218,10 +243,6 @@
     }
 
     .choices a:hover .meta::after { transform: translateX(4px); }
-
-    /* CV entry: download arrow instead of the forward arrow */
-    .choices a.cv .meta::after { content: "↓"; }
-    .choices a.cv:hover .meta::after { transform: translateY(3px); }
 
     @media (max-width: 480px) {
       .choices a { flex-direction: column; gap: 0.25rem; }
@@ -287,15 +308,14 @@
   </section>
 
   <section class="choices">
+    <p class="hire reveal">
+      If you’re interested in hiring me, here’s my
+      <a href="files/Lisa_Gehrig_CV.pdf" download="Lisa_Gehrig_CV.pdf">CV</a> and my
+      <a href="https://www.linkedin.com/in/lisa-gehrig-001ab7400/" target="_blank" rel="noopener">LinkedIn</a>.
+    </p>
     <h2 class="reveal">Which of Lisa’s identities are you interested in?</h2>
 
     <ul>
-      <li class="reveal">
-        <a class="cv" href="files/Lisa_Gehrig_CV.pdf" download="Lisa_Gehrig_CV.pdf">
-          <span class="label">If you’re considering hiring me, here’s my CV</span>
-          <span class="meta">download pdf</span>
-        </a>
-      </li>
       <li class="reveal">
         <a href="music/">
           <span class="label">Music Production</span>
