@@ -219,6 +219,10 @@
 
     .choices a:hover .meta::after { transform: translateX(4px); }
 
+    /* CV entry: download arrow instead of the forward arrow */
+    .choices a.cv .meta::after { content: "↓"; }
+    .choices a.cv:hover .meta::after { transform: translateY(3px); }
+
     @media (max-width: 480px) {
       .choices a { flex-direction: column; gap: 0.25rem; }
       .choices .meta { text-align: left; }
@@ -287,15 +291,15 @@
 
     <ul>
       <li class="reveal">
-        <a href="music/">
-          <span class="label">Music Production</span>
-          <span class="meta">songwriting · piano · production</span>
+        <a class="cv" href="files/Lisa_Gehrig_CV.pdf" download="Lisa_Gehrig_CV.pdf">
+          <span class="label">If you’re considering hiring me, here’s my CV</span>
+          <span class="meta">download pdf</span>
         </a>
       </li>
       <li class="reveal">
-        <a href="https://lisgeh2.github.io/personal-website/" target="_blank" rel="noopener">
-          <span class="label">Psychology Research &amp; Coding</span>
-          <span class="meta">blog · cv · projects</span>
+        <a href="music/">
+          <span class="label">Music Production</span>
+          <span class="meta">songwriting · piano · production</span>
         </a>
       </li>
       <li class="reveal">
