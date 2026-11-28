@@ -111,8 +111,21 @@
       overflow: hidden;
     }
 
+    /* soft fade into the black section below instead of a hard cut */
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 30%;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0), var(--bg));
+      z-index: -1;
+      pointer-events: none;
+    }
+
     @media (max-width: 760px) {
-      .hero { justify-content: flex-start; padding-top: 24vh; padding-top: 24svh; }
+      .hero { justify-content: flex-start; padding-top: 18vh; padding-top: 18svh; }
     }
 
     .hero .pre {
@@ -300,9 +313,22 @@
     // Vanta background (skipped if the user prefers reduced motion)
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!reduceMotion && window.VANTA) {
-      // Halo ring: smaller and to the right on wide screens, below the text on phones
-      const wide = window.innerWidth > 760;
-      VANTA.HALO({
+      // Halo ring: right next to the name on wide screens, below it on phones
+      const title = document.querySelector(".hero h1");
+      const ringSize = () => (window.innerWidth > 760 ? 0.78 : 0.65);
+
+      // horizontal ring position as a fraction of the width (0 = centre)
+      function ringX() {
+        const w = window.innerWidth, h = window.innerHeight;
+        if (w <= 760) return 0;
+        const radius = 0.2 * ringSize() * h;               // approx. ring radius in px
+        const gap = Math.min(Math.max(0.1 * w, 60), 220);  // space between name and ring
+        let cx = title.getBoundingClientRect().right + gap + radius;
+        cx = Math.min(cx, w - radius - 0.06 * w);          // keep it on screen
+        return (cx - w / 2) / w;
+      }
+
+      const halo = VANTA.HALO({
         el: "#bg",
         mouseControls: true,
         touchControls: true,
@@ -311,10 +337,30 @@
         minWidth: 200,
         backgroundColor: 0x000000,
         amplitudeFactor: 0.6,   // less "spraying" around the ring (default 1)
-        size: wide ? 0.78 : 0.65,
-        speed: 0.6,             // a bit slower (default 1)
-        xOffset: wide ? 0.22 : 0,
-        yOffset: wide ? 0 : -0.18
+        size: ringSize(),
+        speed: 0.6,             // slower (default 1)
+        xOffset: ringX(),
+        yOffset: window.innerWidth > 760 ? 0 : -0.1
+      });
+
+      // update position/size without halo.setOptions(), which also resets the
+      // mouse position and makes the ring jump on touch devices
+      function updateHalo(opts) {
+        Object.assign(halo.options, opts);
+        if (halo.updateUniforms) halo.updateUniforms();
+      }
+
+      // the name gets a bit wider once the web font has loaded
+      if (document.fonts) document.fonts.ready.then(() => updateHalo({ xOffset: ringX() }));
+
+      let resizeTimer;
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => updateHalo({
+          size: ringSize(),
+          xOffset: ringX(),
+          yOffset: window.innerWidth > 760 ? 0 : -0.1
+        }), 150);
       });
     }
 
