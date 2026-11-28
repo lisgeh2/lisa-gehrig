@@ -1,201 +1,281 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lisa Gehrig: songwriter, pianist &amp; producer in Zürich. Let's make your song.</title>
-  <meta name="description" content="Lisa Gehrig, songwriter, pianist and producer from Zürich. Got a song idea, a feeling or a voice memo? Let's turn it into a real song together: co-writing, arranging, recording, mixing and mastering. For free.">
-  <meta name="author" content="Lisa Gehrig">
-  <meta name="keywords" content="Lisa Gehrig, Lisa Gerig, lisa gehrig, lisagehrig, Lisa Gehrig Musik, Lisa Gehrig Piano, Lisa Gehrig Ceramic Doves, Lisa Gehrig UZH, Lisa Gehrig Psychologie, songwriter Zürich, co-writer Zürich, music producer Zürich, pianist Zürich, keyboarder Zürich, Songwriterin Zürich, Pianistin Zürich, Keyboarderin, Musikproduzentin Zürich, Song schreiben lassen, Songidee umsetzen, eigenen Song aufnehmen, Song produzieren Zürich, Mixing Mastering Zürich, love you stand in line">
+  <title>Lisa Gehrig</title>
+  <meta name="description" content="This is the page of Lisa Gehrig – music, psychology research, coding, photography, video and theater.">
+
   <link rel="canonical" href="https://lisa-gehrig.ch/">
-
-  <!-- what WhatsApp, Instagram & co. show when someone shares the link -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://lisa-gehrig.ch/">
-  <meta property="og:title" content="Lisa Gehrig: let's make your song">
-  <meta property="og:description" content="Got a song sitting on your chest? Songwriter, pianist and producer from Zürich. My first song went from my bedroom to the radio in two days. Let's make something together.">
-  <meta property="og:image" content="https://lisa-gehrig.ch/media/bedroom.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-
-  <!-- tells Google who this page is about -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Lisa Gehrig",
-    "url": "https://lisa-gehrig.ch/",
-    "jobTitle": "Songwriter, pianist and music producer",
-    "address": { "@type": "PostalAddress", "addressLocality": "Zürich", "addressCountry": "CH" },
-    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Universität Zürich" },
-    "memberOf": { "@type": "MusicGroup", "name": "Ceramic Doves" },
-    "sameAs": ["https://mx3.ch/lisagehrig"]
-  }
-  </script>
   <link rel="icon" type="image/png" href="lava_lamp/icon.png">
+
+  <script>
+    // Old shared links to music cards (lisa-gehrig.ch/#something) now live on /music/
+    if (location.hash.length > 1) location.replace("music/" + location.hash);
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --text: #f2f2f2;
+      --muted: rgba(242, 242, 242, 0.6);
+      --line: rgba(242, 242, 242, 0.18);
+      --hover: rgba(242, 242, 242, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Vanta background: fixed behind everything */
+    #bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 16px;
+      position: relative;
+    }
+
+    .hero .pre {
+      font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+      letter-spacing: 0.25em;
+      text-transform: lowercase;
+      color: var(--muted);
+      margin-bottom: 0.8rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 10vw, 6rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(var(--text), transparent);
+      opacity: 0.5;
+      animation: hint 2.2s ease-in-out infinite;
+    }
+
+    @keyframes hint {
+      0%, 100% { transform: translate(-50%, 0); opacity: 0.2; }
+      50%      { transform: translate(-50%, 10px); opacity: 0.6; }
+    }
+
+    /* ---------- Links ---------- */
+    .choices {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 6rem 16px;
+    }
+
+    .choices h2 {
+      font-size: clamp(1.3rem, 4vw, 1.8rem);
+      font-weight: 300;
+      line-height: 1.35;
+      margin-bottom: 2.5rem;
+    }
+
+    .choices ul { list-style: none; }
+
+    .choices li { border-top: 1px solid var(--line); }
+    .choices li:last-child { border-bottom: 1px solid var(--line); }
+
+    .choices a {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding: 1.15rem 0.5rem;
+      color: var(--text);
+      text-decoration: none;
+      transition: background 0.25s, padding 0.25s;
+    }
+
+    .choices a:hover,
+    .choices a:focus-visible {
+      background: var(--hover);
+      padding-left: 1rem;
+      outline: none;
+    }
+
+    .choices .label { font-size: 1.1rem; font-weight: 400; }
+
+    .choices .meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .choices .meta::after {
+      content: "→";
+      display: inline-block;
+      margin-left: 0.4em;
+      transition: transform 0.25s;
+    }
+
+    .choices a:hover .meta::after { transform: translateX(4px); }
+
+    @media (max-width: 480px) {
+      .choices a { flex-direction: column; gap: 0.25rem; }
+      .choices .meta { text-align: left; }
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding: 2rem 16px 3rem;
+    }
+
+    /* ---------- Fade-in on scroll ---------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .scroll-hint { animation: none; }
+    }
+  </style>
 </head>
 <body>
+  <div id="bg"></div>
 
-<div class="app">
-
-  <!-- ===== LEFT: who I am + menu ===== -->
-  <header class="side">
-    <h1 class="name">Lisa Gehrig</h1>
-
-    <p class="intro">
-      Pianist, songwriter &amp; producer from Zürich.
-      My first song went from my bedroom to the radio in two days.
-      Got a song sitting on your chest?
-      <em>Let's give it a shape.</em>
-    </p>
-
-    <nav class="menu" aria-label="Menu">
-      <button type="button" data-open="why" class="menu__big">why make a song with me?</button>
-      <button type="button" data-open="about" class="menu__more">more about me</button>
-      <button type="button" data-open="together" class="menu__hot">let's make something</button>
-      <a href="#strip">things I made <span aria-hidden="true">▾</span></a>
-    </nav>
-  </header>
-
-  <!-- ===== MIDDLE: the stage (cassette, video or photo, filled by app.js) ===== -->
-  <main class="stage" id="stage" aria-label="Now on stage"></main>
-
-  <!-- ===== RIGHT: the story of whatever is on stage (filled by app.js) ===== -->
-  <article class="panel" id="panel" aria-live="polite"></article>
-
-  <!-- ===== LEFT, LOWER: the toy piano (piano.js) ===== -->
-  <section class="toy" aria-labelledby="toy-title">
-    <div class="toy__head">
-      <h2 class="toy__title" id="toy-title">go on, play something</h2>
-      <button type="button" class="toy__jam" id="jam" aria-pressed="false">jam with me</button>
-    </div>
-    <div class="keys" id="keys" aria-hidden="true"></div>
-    <p class="toy__chords" id="chords" aria-hidden="true">
-      <span>Am</span><span>F</span><span>C</span><span>G</span>
-    </p>
-    <p class="toy__hint">Mouse, finger or keyboard (A&nbsp;S&nbsp;D&nbsp;F…). While we jam, the glowing keys fit the chord.</p>
+  <section class="hero">
+    <p class="pre">this is the page of</p>
+    <h1>Lisa Gehrig</h1>
+    <div class="scroll-hint" aria-hidden="true"></div>
   </section>
 
-  <!-- ===== BOTTOM: the strip of songs & clips (filled by app.js from items.js) ===== -->
-  <section class="strip" id="strip" aria-label="Songs and clips">
-    <ul class="strip__list" id="strip-list"></ul>
+  <section class="choices">
+    <h2 class="reveal">Which of Lisa’s identities are you interested in?</h2>
+
+    <!-- TODO: YouTube-Link noch ersetzen -->
+    <ul>
+      <li class="reveal">
+        <a href="music/">
+          <span class="label">Music Production</span>
+          <span class="meta">songwriting · piano · production</span>
+        </a>
+      </li>
+      <li class="reveal">
+        <a href="https://lisgeh2.github.io/personal-website/" target="_blank" rel="noopener">
+          <span class="label">Psychology Research &amp; Coding</span>
+          <span class="meta">blog · cv · projects</span>
+        </a>
+      </li>
+      <li class="reveal">
+        <a href="https://github.com/lisgeh2" target="_blank" rel="noopener">
+          <span class="label">GitHub</span>
+          <span class="meta">@lisgeh2</span>
+        </a>
+      </li>
+      <li class="reveal">
+        <a href="photography/">
+          <span class="label">Photography</span>
+          <span class="meta">photos</span>
+        </a>
+      </li>
+      <li class="reveal">
+        <a href="https://www.youtube.com/@DEIN-KANAL" target="_blank" rel="noopener">
+          <span class="label">Video Editing</span>
+          <span class="meta">youtube</span>
+        </a>
+      </li>
+      <li class="reveal">
+        <a href="https://www.studi-impro.ch" target="_blank" rel="noopener">
+          <span class="label">Improv Theater</span>
+          <span class="meta">founder · studi-impro.ch</span>
+        </a>
+      </li>
+      <li class="reveal">
+        <a href="https://www.stuthe.ch" target="_blank" rel="noopener">
+          <span class="label">Theater</span>
+          <span class="meta">president · stuthe.ch</span>
+        </a>
+      </li>
+    </ul>
   </section>
 
-</div>
+  <footer>© <span id="year"></span> Lisa Gehrig</footer>
 
-<!-- One shared player for songs. The cassette on stage is its remote control. -->
-<audio id="song" preload="metadata"></audio>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanta/0.5.24/vanta.net.min.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
 
+    // Vanta background (skipped if the user prefers reduced motion)
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduceMotion && window.VANTA) {
+      VANTA.NET({
+        el: "#bg",
+        mouseControls: true,
+        touchControls: true,
+        gyroControls: false,
+        minHeight: 200,
+        minWidth: 200,
+        scale: 1.0,
+        scaleMobile: 1.0,
+        color: 0x8a8f98,        // line colour
+        backgroundColor: 0x0b0d12,
+        points: 9,
+        maxDistance: 22,
+        spacing: 18,
+        showDots: true
+      });
+    }
 
-<!-- ===== SHEET: why make a song with me ===== -->
-<dialog class="sheet" id="why" aria-labelledby="why-title">
-  <div class="sheet__inner">
-    <button type="button" class="sheet__close" data-close>close</button>
+    // Fade elements in when they scroll into view
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          entry.target.style.transitionDelay = (i * 0.07) + "s";
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
 
-    <h2 class="sheet__title" id="why-title">why make a song with me?</h2>
-
-    <p class="sheet__lead">
-      So many people carry a story or a feeling that wants to become a song.
-      Most of them never get a form.
-    </p>
-    <p>
-      Helping people give it one has been my dream for years: finding,
-      together, the song that's already in there.
-    </p>
-
-    <h3 class="sheet__sub">how it works</h3>
-    <dl class="facts">
-      <div><dt>you bring</dt><dd>a feeling, a story, a voice memo, half a chorus. Anything.</dd></div>
-      <div><dt>we explore</dt><dd>playfully and without judgement. We keep what feels true.</dd></div>
-      <div><dt>we shape it</dt><dd>layer by layer, until the vague idea is a song you can play and share.</dd></div>
-    </dl>
-
-    <h3 class="sheet__sub">why with me</h3>
-    <dl class="facts">
-      <div><dt>by ear</dt><dd>I hear harmony fast, so we spend our time on your song, not on theory.</dd></div>
-      <div><dt>start to finish</dt><dd>writing, arranging, recording, mixing, mastering. I handle the tech, you focus on what you want to say.</dd></div>
-      <div><dt>psychology</dt><dd>I'm doing my master's at UZH. Honest feelings are welcome here.</dd></div>
-      <div><dt>free</dt><dd>I do this because I love it.</dd></div>
-    </dl>
-
-    <p class="sheet__aside">
-      AI can generate a song in seconds now. But the joy is in the craft:
-      hearing music slowly become an experience. I'd love to share that with you.
-    </p>
-
-    <button type="button" class="cta" data-open="together">let's make something <span aria-hidden="true">→</span></button>
-  </div>
-</dialog>
-
-
-<!-- ===== SHEET: more about me ===== -->
-<dialog class="sheet" id="about" aria-labelledby="about-title">
-  <div class="sheet__inner">
-    <button type="button" class="sheet__close" data-close>close</button>
-
-    <h2 class="sheet__title" id="about-title">more about me</h2>
-
-    <p>
-      I play piano, a lot. Also some guitar and ukulele, a bit of bass and
-      drums, and I sing.
-    </p>
-    <p>
-      My favourite game: put on a random song, take it apart by ear as fast as
-      I can (chords, inversions, melodies, countermelodies), then jam with it.
-    </p>
-
-    <h3 class="sheet__sub">in short</h3>
-    <dl class="facts">
-      <div><dt>studies</dt><dd>master's in psychology at UZH</dd></div>
-      <div><dt>band</dt><dd>keys in <em>Ceramic Doves</em>, 3rd at Band-it 2025</dd></div>
-      <div><dt>theatre</dt><dd>choir for a 20-person ensemble</dd></div>
-    </dl>
-
-    <figure class="sheet__photo">
-      <img src="media/ceramic-doves.jpg" alt="Ceramic Doves on stage at the Winterthurer Musikfestwochen, crowd in front of the stage" loading="lazy">
-      <figcaption>ceramic doves at the winterthurer musikfestwochen</figcaption>
-    </figure>
-  </div>
-</dialog>
-
-
-<!-- ===== SHEET: let's make something ===== -->
-<dialog class="sheet" id="together" aria-labelledby="together-title">
-  <div class="sheet__inner">
-    <button type="button" class="sheet__close" data-close>close</button>
-
-    <h2 class="sheet__title" id="together-title">let's make something.</h2>
-    <p>Pick whatever fits, any combination:</p>
-
-    <div class="chips" id="chips">
-      <button type="button" class="chip" aria-pressed="false">turn my idea into a song</button>
-      <button type="button" class="chip" aria-pressed="false">co-write a song</button>
-      <button type="button" class="chip" aria-pressed="false">produce a track</button>
-      <button type="button" class="chip" aria-pressed="false">record &amp; mix my song</button>
-      <button type="button" class="chip" aria-pressed="false">play keys in a band</button>
-      <button type="button" class="chip" aria-pressed="false">arrange a choir</button>
-      <button type="button" class="chip" aria-pressed="false">make music for theatre or film</button>
-      <button type="button" class="chip" aria-pressed="false">just jam</button>
-    </div>
-
-    <a class="cta" id="write-me" href="mailto:kontakt@lisa-gehrig.ch">write me <span aria-hidden="true">→</span></a>
-
-
-    <p class="sheet__small">
-      <a href="mailto:kontakt@lisa-gehrig.ch">kontakt@lisa-gehrig.ch</a> ·
-      <a href="https://mx3.ch/lisagehrig" target="_blank" rel="noopener">mx3</a> ·
-      spotify? not yet. lol.
-    </p>
-  </div>
-</dialog>
-
-
-<script src="items.js"></script>
-<script src="app.js"></script>
-<script src="piano.js"></script>
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+  </script>
 </body>
 </html>
